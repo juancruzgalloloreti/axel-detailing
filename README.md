@@ -8,6 +8,6 @@ Serví esta carpeta desde un servidor local (por ejemplo, `npx serve .`) para qu
 
 ## Publicación
 
-El workflow de GitHub Actions publica el sitio en GitHub Pages en cada push a `main`.
+El sitio está preparado para publicarse como web estática cuando lo decidan.
 
 Catálogo editable: `Catalogo-AXEL-para-Sheets.xlsx` y `data/productos.csv`. Guía: `GUIA-CATALOGO.md`.
