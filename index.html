@@ -294,20 +294,11 @@
           <span>Total estimado</span>
           <strong id="cart-total"></strong>
         </div>
-        <form class="checkout" id="checkout-form" hidden>
-          <h3>Datos para coordinar</h3>
-          <label>Tu nombre<input name="nombre" autocomplete="name" required maxlength="80" placeholder="¿Cómo te llamás?"></label>
-          <label>Forma de pago
-            <select name="pago">
-              <option value="A coordinar">A coordinar</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-            </select>
-          </label>
-          <label>Nota <span>(opcional)</span><textarea name="nota" rows="3" maxlength="500" placeholder="¿Querés aclarar alguna fragancia, medida o detalle?"></textarea></label>
-          <button class="checkout-button" type="submit">Enviar pedido por WhatsApp</button>
-          <small>Se abrirá WhatsApp con tu lista armada para que la revises antes de enviar.</small>
-        </form>
+        <div class="checkout" id="checkout-form" hidden>
+          <h3>Tu pedido está listo</h3>
+          <button class="checkout-button" id="send-whatsapp" type="button">Continuar por WhatsApp</button>
+          <small>Se abrirá WhatsApp con los productos y el total. Ahí podés coordinar el resto.</small>
+        </div>
       </div>
     </section>
   </div>

@@ -406,7 +406,7 @@ function renderCart() {
   const host = document.querySelector('#cart-items');
   const empty = document.querySelector('#cart-empty');
   const summary = document.querySelector('#cart-summary');
-  const form = document.querySelector('#checkout-form');
+  const checkout = document.querySelector('#checkout-form');
   const count = cart.reduce((total, item) => total + item.quantity, 0);
 
   const headerCount = document.querySelector('#cart-count');
@@ -443,7 +443,7 @@ function renderCart() {
 
   empty.hidden = cart.length > 0;
   summary.hidden = cart.length === 0;
-  form.hidden = cart.length === 0;
+  checkout.hidden = cart.length === 0;
   document.querySelector('#cart-total').textContent = total === null ? 'A confirmar' : money(total);
 }
 
@@ -481,27 +481,15 @@ document.querySelector('#cart-items').addEventListener('click', event => {
   saveCart();
 });
 
-document.querySelector('#checkout-form').addEventListener('submit', event => {
-  event.preventDefault();
+document.querySelector('#send-whatsapp').addEventListener('click', () => {
   if (!cart.length) return;
-  const details = new FormData(event.currentTarget);
-  const name = String(details.get('nombre') || '').trim();
-  if (!name) {
-    event.currentTarget.elements.nombre.focus();
-    return;
-  }
   const lines = [
     'Hola AXEL, quiero hacer este pedido:',
     '',
     ...cart.map(item => `• ${item.title}${item.option ? ` (${item.option})` : ''} × ${item.quantity} — ${item.price === null ? 'precio a confirmar' : money(item.price * item.quantity)}`),
     '',
-    `Total: ${cartTotal() === null ? 'a confirmar' : money(cartTotal())}`,
-    '',
-    `Nombre: ${name}`,
-    `Forma de pago: ${details.get('pago') || 'A coordinar'}`
+    `Total estimado: ${cartTotal() === null ? 'a confirmar' : money(cartTotal())}`
   ];
-  const note = String(details.get('nota') || '').trim();
-  if (note) lines.push(`Nota: ${note}`);
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   // With the `noopener` window feature browsers return `null` even when the
   // new tab opened successfully. Open first, then sever the opener reference;
