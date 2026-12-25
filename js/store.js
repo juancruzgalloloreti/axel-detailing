@@ -199,6 +199,19 @@ function brandDisplayName(raw) {
 function render(products) {
   visibleProductsRef = products.filter(product => product.activo.toLowerCase() !== 'no');
 
+  const productsById = new Map(products.map(product => [String(product.id), product]));
+  let cartImagesUpdated = false;
+  cart = cart.map(item => {
+    const image = item.image || productsById.get(String(item.id))?.imagen || '';
+    if (image && !item.image) cartImagesUpdated = true;
+    return image === item.image ? item : { ...item, image };
+  });
+  if (cartImagesUpdated) {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {}
+  }
+
   const heroCount = document.querySelector('#hero-count');
   if (heroCount && visibleProductsRef.length > 1) {
     heroCount.textContent = String(visibleProductsRef.length);
@@ -358,8 +371,9 @@ function render(products) {
     const existing = cart.find(item => item.key === key);
     if (existing) {
       existing.quantity += 1;
+      existing.image ||= product.imagen || '';
     } else {
-      cart.push({ key, id: product.id, title: product.titulo, brand: brandDisplayName(product.marca || ''), option, price, quantity: 1 });
+      cart.push({ key, id: product.id, title: product.titulo, brand: brandDisplayName(product.marca || ''), option, price, image: product.imagen || '', quantity: 1 });
     }
     saveCart();
 
@@ -407,6 +421,11 @@ function renderCart() {
   const total = cartTotal();
   host.innerHTML = cart.map(item => `
     <article class="cart-row">
+      <div class="cart-product-image">
+        ${item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">`
+          : `<span aria-hidden="true">AXE</span>`}
+      </div>
       <div class="cart-row-main">
         <strong>${escapeHtml(item.title)}</strong>
         <span>${escapeHtml(item.brand)}${item.option ? ` · ${escapeHtml(item.option)}` : ''}</span>
